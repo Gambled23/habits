@@ -1,0 +1,50 @@
+{% load my_custom_filters %}
+
+<md-divider class="px-4 m-auto text-[{{habit.color}}]" ></md-divider>
+<div class="pb-2 px-3 md:px-1">
+{% if habit_goals|get_percentage_one:habit.id < 0 %}
+<div class="text-center flex justify-center font-medium tracking-wide">
+    No goal set for <p class="font-normal italic px-1">{{habit.name}}</p> 
+</div>
+{%else%}
+<div class="text-center font-bold tracking-wide">
+    Goal progress
+</div>
+<p class="text-center text-sm ">
+    <b class="font-semibold">{{ habit.goal_times }} </b>
+    {% if habit.goal_times > 1 %}
+        times 
+    {% else %}
+        time
+    {% endif %}
+    every 
+    {% if habit.goal_frequency > 1 %}
+        <b class="font-semibold">{{ habit.goal_frequency }} </b>
+    {% endif %}
+    {% if habit.goal_type == 'DA' %}
+        {% if habit.goal_frequency > 1 %}
+            days
+        {% else %}
+            day
+        {% endif %}
+    {% elif habit.goal_type == 'WK' %}
+        {% if habit.goal_frequency > 1 %}
+            weeks
+        {% else %}
+            week
+        {% endif %}
+    {% else %}
+        {% if habit.goal_frequency > 1 %}
+            months
+        {% else %}
+            month
+        {% endif %}
+    {% endif %}
+
+</p>
+<div class="flex justify-around items-center">
+    <md-linear-progress style="--md-sys-color-primary: {{habit.color}};" class="w-3/4" value="{{ habit_goals|get_percentage_one:habit.id }}" ></md-linear-progress>
+<p class="{% if habit_goals|get_percentage_hundred:habit.id > 99 %} font-semibold decoration-double underline {% endif %}">{{ habit_goals|get_percentage_hundred:habit.id }}%</p>
+</div>
+{%endif%}
+</div>

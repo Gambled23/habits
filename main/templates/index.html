@@ -1,0 +1,35 @@
+{% extends "tpl_main_base.html" %}
+{% load my_custom_filters %}
+
+{% block main_container %}
+<div class="pt-3">
+    {% if not habits %}
+    <div class="h-screen flex">
+        <div class="m-auto">
+            <p class="text-2xl tracking-wide font-bold text-center">You are not tracking any habits</p>
+            <p class="text-lg font-medium text-center pt-2 px-1">Click the button un the bottom right corner to create your first habit</p>
+        </div>
+    </div>
+    {% endif %}
+    <div class="mt-[68px]">
+        <div class="flex justify-between w-7/8 md:w-3/4 m-auto mb-12">
+            <p class="text-2xl md:text-3xl">Hello, <span class="font-semibold">{{user.first_name|title}} {{user.last_name|title}} 👋</span></p>
+            {% if habits %}
+                <div><md-circular-progress value="{{total_goals_met}}" class="small-progress-bar"></md-circular-progress><span class="font-semibold">{{total_goals_met|percentage_to_hundred}}%</span> goals met</div>
+            
+            {% endif %}
+        </div>
+    {% for habit in habits %}
+        {% include "habit_overview.html" %}
+    {% endfor %}
+    </div>
+    
+    {% include "new_habit_form.html" %}
+    {% include 'delete_habit_form.html' %}
+    {% include 'edit_habit_form.html' %}
+    
+    <md-fab class="fixed z-20 bottom-5 end-5" variant="tertiary" label="New Habit" _="on click set #modal-new-habit's open to true">
+        <svg slot="icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFF"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg>
+    </md-fab>    
+</div>
+{% endblock main_container %}

@@ -1,0 +1,15 @@
+<div class="flex justify-center">
+    <md-text-button class="px-6 m-2"
+                            _="on click 
+                                set #modal-edit-habit's open to true
+                                set #edit_habit_id's value to {{habit.id}}
+                                set #edit_habit_name's value to '{{habit.name}}'
+                                set #edit_habit_color's value to '{{habit.color}}'
+                                set #edit_habit_description's value to '{{habit.description}}'
+                                set #edit_habit_goal_times's value to '{{habit.goal_times}}'
+                                set #edit_habit_goal_frequency's value to '{{habit.goal_frequency}}'
+                                if '{{habit.goal_type}}' match 'DA' set #goal_type_da's selected to true else
+                                if '{{habit.goal_type}}' match 'WK' set #goal_type_wk's selected to true else
+                                if '{{habit.goal_type}}' match 'MN' set #goal_type_mn's selected to true end
+                            end">Edit habit</md-text-button>
+</div>

@@ -1,0 +1,39 @@
+<md-dialog id="modal-new-habit" class="m-auto">
+    <div slot="headline" class="px-6 text-center">
+        Start a new habit
+    </div>
+
+    <form slot="content" id="habit-form" method="POST" class="p-2" action="{% url 'create_habit' %}">
+        {% csrf_token %}
+        <div class="flex justify-around pb-2">
+            <md-outlined-text-field required class="w-50" label="Habit name" name="name" id="name"></md-outlined-text-field>
+            <div class="flex-col flex justify-center items-center">
+                <label for="color" class=" text-sm font-medium">Choose a color</label>
+                <input name="color" type="color" class="w-14 bg-white border border-gray-200 cursor-pointer rounded-lg disabled:opacity-50 disabled:pointer-events-none" id="color" value="#{{random_color}}" title="Choose your color">
+            </div>
+        </div>
+        <div class="flex justify-around pb-2">
+            <md-filled-text-field name="description" type="textarea" class="w-80 pb-2" label="Description">
+            </md-filled-text-field>
+        </div>
+
+        <md-divider class=""></md-divider>
+
+        <div class="flex py-2">
+            I want to do this
+            <input class="pl-2 w-13 border rounded-sm text-center mx-2" value="0" type="number" id="goal_times" name="goal_times" min="0" max="100" />
+            times every
+            <input class="pl-2 w-13 border rounded-sm text-center mx-2" value="0" type="number" id="goal_frequency" name="goal_frequency" min="0" max="100" />
+            <select name="goal_type" id="goal_type">
+                <option value="DA">Days</option>
+                <option value="WK">Weeks</option>
+                <option value="MN">Months</option>
+            </select>
+        </div>
+    </form>
+    
+    <div slot="actions" class="p-1 flex justify-evenly">
+        <md-text-button class="px-4" _="on click set #modal-new-habit's open to false">Close</md-text-button>
+        <md-filled-button form="habit-form" class="px-4">Create</md-filled-button>
+    </div>
+</md-dialog>

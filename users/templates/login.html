@@ -1,0 +1,27 @@
+{% extends "tpl_users_base.html" %}
+
+
+{% block main_container %}
+<div class="flex h-screen">
+    <div class="bg-purple-2 rounded-lg shadow-xl m-auto p-2">
+        <form id='login-form' action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+            <h1 class="text-2xl font-bold tracking-wide">Login</h1>
+            <p class="pb-2">Don't have an account? <a class="font-semibold link-yellow" href="{% url 'register' %}">Create one here</a></p>
+            <md-divider></md-divider>
+            <div class="flex flex-col justify-around">
+                <md-outlined-text-field class="pb-2" label="Username" name="username" required></md-outlined-text-field>
+                <md-outlined-text-field class="pb-2" label="Password" name="password" type="password" required></md-outlined-text-field>
+                {% if error %}<p class="flex text-red-600 px-2 pb-3 text-sm"><svg class="pr-1" xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#dc2626"><path d="M480.79-272q20.21 0 34.71-14.35T530-321v-158q0-20.3-14.29-34.65Q501.42-528 481.21-528t-34.71 14.35Q432-499.3 432-479v158q0 20.3 14.29 34.65Q460.58-272 480.79-272Zm-1.18-344q19.39 0 32.89-13.11 13.5-13.12 13.5-32.5 0-19.39-13.11-32.89-13.12-13.5-32.5-13.5-19.39 0-32.89 13.11-13.5 13.12-13.5 32.5 0 19.39 13.11 32.89 13.12 13.5 32.5 13.5Zm.67 552q-85.92 0-161.76-32.52-75.84-32.52-132.66-89.34-56.82-56.82-89.34-132.62Q64-394.28 64-480.46q0-86.44 32.58-162 32.58-75.57 89.5-132.55Q243-832 318.7-864q75.69-32 161.76-32 86.43 0 161.98 32Q718-832 775-775t89 132.81q32 75.81 32 162T864-318.5q-32 75.5-88.99 132.42-56.98 56.92-132.77 89.5Q566.45-64 480.28-64Z"/></svg>{{ error }}</p>{% endif %}
+            </div>
+            <md-divider></md-divider>
+            <div class="flex justify-center pt-3 pb-1">
+                <md-filled-button form="login-form" class="px-2">Login
+                    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="M520-120q-17 0-28.5-11.5T480-160q0-17 11.5-28.5T520-200h240v-560H520q-17 0-28.5-11.5T480-800q0-17 11.5-28.5T520-840h240q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H520Zm-73-320H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h287l-75-75q-11-11-11-27t11-28q11-12 28-12.5t29 11.5l143 143q12 12 12 28t-12 28L429-309q-12 12-28.5 11.5T372-310q-11-12-10.5-28.5T373-366l74-74Z"/></svg>
+                </md-filled-button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock main_container %}

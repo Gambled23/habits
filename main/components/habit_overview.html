@@ -1,0 +1,90 @@
+{% load my_custom_filters %}
+
+<div class="flex flex-col">
+    <div class="bg-white w-7/8 md:w-3/4 m-auto mb-6 shadow-lg border rounded-sm border-[{{habit.color}}]">
+        <div class="grid grid-cols-6 grid-rows-5 bg-[{{habit.color}}22]">
+            <!--BEGIN: Title and description-->
+            <div class="{% if not habit.description %} flex {% endif %}md:col-span-4 col-span-3 rounded-tl-sm shadow-sm border-r border-[{{habit.color}}] bg-[{{habit.color}}77]">
+                <p class="text-lg font-bold tracking-wide text-center m-auto line-clamp-1">{{habit.name}}</p>
+                {% if habit.description %}
+                    <div class="text-stone-200 line-clamp-2 text-center">
+                        {{habit.description}}
+                    </div>
+                {% endif %}
+            </div>
+            <!--END: Title and description-->
+
+            <!--BEGIN: Day labels for weekly checkboxes-->
+            <div class="md:col-span-2 col-span-3 rounded-r-sm flex bg-[{{habit.color}}22]">
+                <div class="grid grid-cols-7 w-full">
+                {% for day_num, day_name in date_dict.items %}
+                <div class="flex flex-col items-center pb-1">
+                    <div class="font-medium text-sm md:text-md">
+                        {{day_name}}
+                    </div>
+                    <div class="font-light mt-auto">
+                        {{day_num}}
+                    </div>
+                </div>
+                {% endfor %}
+                </div>
+            </div>
+            <!--END: Day labels for weekly checkboxes-->
+
+            <!--BEGIN: Last 6 months chart-->
+            <div class="col-span-3 md:col-span-4 row-span-3 rounded-bl-md border-r border-b shadow-md bg-[{{habit.color}}33] border-[{{habit.color}}]" >
+                <md-divider class="px-4 m-auto text-[{{habit.color}}]"></md-divider>
+                {% include "overview_chart_ctx.html" %}
+            </div>
+            <!--END: Last 6 months chart-->
+
+            <!--BEGIN: Weekly checkboxes-->
+            <div class="col-span-3 md:col-span-2 flex justify-around items-center bg-[{{habit.color}}22]">
+                <!--Send request to /update_completion, for sonme reason this.checked returns false when checked so you need to reverse it-->
+                <!--The for is basically hell on earth yeah idk, slugify is to convert ints to string-->
+                {% for key in date_dict %}
+                    <md-checkbox
+                    {% for habito in completions.values %}
+                        {% if habito.habit_id == habit.id %}
+                            {% if habito.day.day|slugify == key|slugify %}
+                                checked
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    
+                    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                    hx-post="{% url 'update_completion' %}" 
+                    hx-trigger="click"
+                    hx-vals='js:{habit_id:{{habit.id}}, 
+                                day:{{key}}, 
+                                done:!this.checked}'
+
+                    _="on htmx:afterRequest 
+                        fetch {% url 'get_goal_percentage' habit.id %}
+                        put the result into the next <div/>
+                    end"
+                    
+                    touch-target="wrapper" 
+                    style="--md-sys-color-primary: {{habit.color}};"></md-checkbox>
+                {% endfor %}
+            </div>
+            <!--END: Weekly checkboxes-->
+
+            <!--BEGIN: Goal percentage bar-->
+            <div class="col-span-3 md:col-span-2 row-span-2 flex flex-col justify-center border-b rounded-br-md shadow-md bg-[{{habit.color}}22] border-[{{habit.color}}]">
+                {% include 'goal_percentage.html' %}
+            </div>
+            <!--END: Goal percentage bar-->
+
+            <!--BEGIN: Open habit graphs arrow button-->
+            <div class="col-span-6 flex flex-col items-center justify-center">
+                {% include 'open_haboit_graphs_arrow_button.html' %}
+            </div>
+            <!--END: Open habit graphs arrow button-->
+        </div>
+
+        <!--BEGIN: Habit graphs-->
+        <div class="bg-[{{habit.color}}22]"></div>
+        <!--END: Habit graphs-->
+    </div>
+</div>

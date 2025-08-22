@@ -1,0 +1,133 @@
+{% load my_custom_filters %}
+<md-tabs aria-label="Tabs" 
+        class="border-b mx-2 border-[{{habit.color}}]" 
+        style="--md-primary-tab-container-color: {{habit.color}}00;
+                --md-primary-tab-active-indicator-color: {{habit.color}};
+                --md-primary-tab-active-label-text-color: {{habit.color}};
+                --md-primary-tab-active-hover-label-text-color: {{habit.color}};
+                --md-primary-tab-active-focus-text-color: {{habit.color}};">
+  <md-primary-tab id="{{habit.id}}_tab1" 
+  _="on click 
+        show #tab-1-{{habit.id}}
+        hide #tab-2-{{habit.id}}
+        hide #tab-3-{{habit.id}}
+    end">
+    Frequency
+  </md-primary-tab>
+  <md-primary-tab id="{{habit.id}}_tab2"
+  _="on click 
+        hide #tab-1-{{habit.id}}
+        show #tab-2-{{habit.id}}
+        hide #tab-3-{{habit.id}}
+    end">
+    Calendar
+  </md-primary-tab>
+  <!-- <md-primary-tab id="{{habit.id}}_tab3" 
+  _="on click 
+        hide #tab-1-{{habit.id}}
+        hide #tab-2-{{habit.id}}
+        show #tab-3-{{habit.id}}
+    end">
+    Music
+  </md-primary-tab> -->
+</md-tabs>
+
+<!--BEGIN: Tab 1-->
+<div id="tab-1-{{habit.id}}" role="tabpanel" aria-labelledby="tab-1" class="grid grid-cols-4">
+    <!--Yearly comparision percentage-->
+    <div class="text-center">
+        {% if yearly_comparision_percentage > 0 %}
+        <p class="text-green-700 tracking-wide">+{{yearly_comparision_percentage}}%</p>
+        {% elif yearly_comparision_percentage < 0 %}
+        <p class="text-red-700 tracking-wide">{{yearly_comparision_percentage}}%</p>
+        {% else %}
+        <p class="text-zinc-700 tracking-wide">+{{yearly_comparision_percentage}}%</p>
+        {% endif %}
+        <b class="font-semibold">Year</b>
+    </div>
+    <!--Monthly comparision percentage-->
+    <div class="text-center">
+        {% if monthly_comparision_percentage > 0 %}
+        <p class="text-green-700 tracking-wide">+{{monthly_comparision_percentage}}%</p>
+        {% elif monthly_comparision_percentage < 0 %}
+        <p class="text-red-700 tracking-wide">{{monthly_comparision_percentage}}%</p>
+        {% else %}
+        <p class="text-zinc-700 tracking-wide">+{{monthly_comparision_percentage}}%</p>
+        {% endif %}
+        <b class="font-semibold">Month</b>
+    </div>
+    <!--Weekly comparision percentage-->
+    <div class="text-center">
+        {% if weekly_comparision_percentage > 0 %}
+        <p class="text-green-700 tracking-wide">+{{weekly_comparision_percentage}}%</p>
+        {% elif weekly_comparision_percentage < 0 %}
+        <p class="text-red-700 tracking-wide">{{weekly_comparision_percentage}}%</p>
+        {% else %}
+        <p class="text-zinc-700 tracking-wide">+{{weekly_comparision_percentage}}%</p>
+        {% endif %}
+        <b class="font-semibold">Week</b>
+    </div>
+    <p class="text-center m-auto flex"><b class="px-1 font-bolder text-[{{habit.color}}]">{{total_completions}}</b> Total</p>
+    
+    <div class="col-span-4 grid grid-rows-9 grid-flow-col">
+        <header class="col-span-13 text-center font-bold text-md tracking-wide">Frequency</header>
+        {% for key_m, value_m in monthly_frequency.items %}
+            {% for key_w, value_w in value_m.items %}
+                <div class="flex justify-center border-r border-[{{habit.color}}66]">
+                    <svg class="flex my-auto" xmlns="http://www.w3.org/2000/svg" height="{{value_w}}px" viewBox="0 -960 960 960" width="{{value_w}}px" fill="{{habit.color}}"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+                </div>
+            {% endfor %}
+            <p class="text-center italic text-zinc-900 text-sm">{{key_m}}</p>
+        {% endfor %}
+        <p class="text-center italic text-zinc-900 text-sm">Sun</p>
+        <p class="text-center italic text-zinc-900 text-sm">Mon</p>
+        <p class="text-center italic text-zinc-900 text-sm">Tue</p>
+        <p class="text-center italic text-zinc-900 text-sm">Wed</p>
+        <p class="text-center italic text-zinc-900 text-sm">Thu</p>
+        <p class="text-center italic text-zinc-900 text-sm">Fri</p>
+        <p class="text-center italic text-zinc-900 text-sm">Sat</p>
+    </div>
+    <div class="col-span-4">
+        {% include 'edit_habit_button.html' %}
+    </div>
+</div>
+<!--END: Tab 1-->
+
+<!--BEGIN: Tab 2-->
+<div id="tab-2-{{habit.id}}" role="tabpanel" aria-labelledby="tab-2" class="grid md:px-48" style="display: none;">
+    <header class="text-center font-bold text-md tracking-wide">{{month_name}}'s summary</header>
+    <div class="grid grid-cols-7">
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Sun</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Mon</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Tue</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Wed</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Thu</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Fri</p>
+        <p class="text-center font-semibold italic text-zinc-900 px-0 py-2 m-2">Sat</p>
+
+        {% for i in days_in_month %}
+            {% if i == 0 %}
+            <p class="text-center px-0 py-2 m-2"></p>
+            {% else %}
+            <p class="text-center rounded-lg px-0 py-2 m-2 {% if i in monthly_completions %} bg-[{{habit.color}}] text-white {% else %} bg-[{{habit.color}}35] {% endif %}" >{{ i }}</p>
+            {% endif %}
+        {% endfor %}
+        <div class="col-span-7">
+            {% include 'edit_habit_button.html' %}
+        </div>
+    </div>
+</div>
+<!--END: Tab 2-->
+
+<!--BEGIN: Tab 3-->
+<div id="tab-3-{{habit.id}}" role="tabpanel" aria-labelledby="tab-3" class="grid grid-cols-4 gap-y-8" style="display: none;">
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+    <p>3</p>
+</div>
+<!--END: Tab 3-->

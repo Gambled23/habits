@@ -1,0 +1,46 @@
+<div class="h-40">
+  <canvas id="myChart{{habit.id}}"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+Chart.defaults.backgroundColor = '{{habit.color}}';
+Chart.defaults.borderColor = '{{habit.color}}';
+Chart.defaults.color = '#000';
+habit_id = "{{habit.id}}";
+monthly_completions = {{monthly_completions}}
+
+  overview_chart_ctx[habit_id] = document.getElementById('myChart'+habit_id);
+  new Chart(overview_chart_ctx[habit_id], {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [{
+        label: '# habit completions',
+        data: monthly_completions[habit_id],
+        borderWidth: 2,
+        borderRadius: 5,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      },
+      maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false,
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: '6 Month Summary'
+      }
+    }
+    }
+  });
+</script>

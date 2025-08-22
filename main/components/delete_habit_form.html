@@ -1,0 +1,17 @@
+<md-dialog id="modal-delete-habit" class="m-auto">
+    <div slot="headline" class="px-6 flex">
+        <p class="text-center m-auto">Danger zone!</p>
+    </div>
+
+    <form slot="content" id="delete-habit-form" method="POST" class="p-2" action="{% url 'delete_habit' %}">
+        {% csrf_token %}
+        <input hidden type="number" value="" name="delete_habit_id" id="delete_habit_id">
+        <p><span class="font-bold">Are you sure</span> you want to delete this habit?</p>
+        <p>All of the data related to this habit will be <span class="font-bold underline">forever lost</span> with no way to get it back</p>
+    </form>
+    
+    <div slot="actions" class="p-1 flex justify-center">
+        <md-outlined-button class="px-6 m-2" _="on click set #modal-delete-habit's open to false">Cancel</md-outlined-button>
+        <md-filled-button form="delete-habit-form" class="px-6 m-2 delete-button">Delete</md-filled-button>
+    </div>
+</md-dialog>
