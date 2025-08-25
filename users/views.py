@@ -10,8 +10,9 @@ def register(request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
-
+        
         # Prechecks if username/email in use
+        existent_user = False
         context = {}
         if User.objects.filter(username = username):
             context['error_username'] = True

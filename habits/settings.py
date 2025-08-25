@@ -89,7 +89,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": 'habits',
         "USER": 'root',
-        "PASSWORD": 'rootroot',
+        "PASSWORD": '',
     }
 }
 

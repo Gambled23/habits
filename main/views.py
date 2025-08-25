@@ -75,7 +75,10 @@ def index(request):
         if x == -1:
             total_empty_goals += 1
     total_habits -= total_empty_goals
-    total_goals_met /= total_habits
+    try:
+        total_goals_met /= total_habits
+    except:
+        total_goals_met = 0 
     
 
     context = {
